@@ -1,0 +1,248 @@
+/* KnowledgeManager.css */
+.km-container {
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.km-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.km-eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-accent);
+}
+
+.km-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+}
+
+.km-sub {
+    font-size: 14px;
+    color: var(--text-gray);
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0;
+}
+
+/* ─── Form Grid ─────────────────────────────────────────────────────────── */
+.km-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+@media (max-width: 700px) {
+    .km-form-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── Drop Zone ─────────────────────────────────────────────────────────── */
+.km-drop-zone {
+    border: 2px dashed rgba(255,255,255,0.12);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.02);
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s;
+    padding: 24px;
+}
+.km-drop-zone:hover,
+.km-drop-zone.has-file {
+    border-color: var(--green-accent);
+    background: rgba(0,200,150,0.04);
+}
+
+.km-drop-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+.km-drop-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(0,200,150,0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green-accent);
+}
+.km-drop-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+}
+.km-drop-sub {
+    font-size: 12px;
+    color: var(--text-gray);
+}
+
+.km-file-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+.km-file-icon { font-size: 36px; }
+.km-file-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    word-break: break-all;
+}
+.km-file-size {
+    font-size: 12px;
+    color: var(--text-gray);
+}
+.km-file-remove {
+    background: rgba(255,107,107,0.1);
+    border: 1px solid rgba(255,107,107,0.3);
+    color: #FF6B6B;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.km-file-remove:hover { background: rgba(255,107,107,0.2); }
+
+/* ─── Fields ─────────────────────────────────────────────────────────────── */
+.km-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.km-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.km-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--text-gray);
+    text-transform: uppercase;
+}
+
+.km-input {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+}
+.km-input:focus { border-color: var(--green-accent); }
+.km-select option { background: #111; }
+
+/* ─── Inject Button ─────────────────────────────────────────────────────── */
+.km-inject-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--green-accent), #00a87a);
+    border: none;
+    border-radius: 10px;
+    color: #0a1628;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 4px;
+}
+.km-inject-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(0,200,150,0.35);
+}
+.km-inject-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+.km-inject-btn.loading { opacity: 0.8; }
+
+.km-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(0,0,0,0.3);
+    border-top-color: #0a1628;
+    border-radius: 50%;
+    animation: km-spin 0.7s linear infinite;
+    display: inline-block;
+}
+@keyframes km-spin { to { transform: rotate(360deg); } }
+
+/* ─── Status ────────────────────────────────────────────────────────────── */
+.km-status {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.km-status.success {
+    background: rgba(0,200,150,0.1);
+    border: 1px solid rgba(0,200,150,0.25);
+    color: var(--green-accent);
+}
+.km-status.error {
+    background: rgba(255,107,107,0.08);
+    border: 1px solid rgba(255,107,107,0.25);
+    color: #FF6B6B;
+}
+
+/* ─── Info Cards ─────────────────────────────────────────────────────────── */
+.km-info-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+@media (max-width: 700px) { .km-info-row { grid-template-columns: 1fr; } }
+
+.km-info-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.km-info-icon { font-size: 22px; }
+.km-info-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+}
+.km-info-desc {
+    font-size: 12px;
+    color: var(--text-gray);
+    line-height: 1.5;
+}

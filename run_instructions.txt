@@ -1,0 +1,26 @@
+=== HOW TO RUN THE MEDIRAG PROJECT ===
+
+The project has been fully unified! The Python (FastAPI) backend now automatically serves the React frontend, meaning you only need to run ONE server to start the entire application on one port.
+
+STEP 1: Start the Application Server
+------------------------------------
+Open a new terminal in VSCode, navigate to your backend folder, and start Uvicorn:
+
+cd d:\Desktop\bharat\MediRAG\MediRAGoo
+python -m uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+
+Once you see the text "Application startup complete", open your web browser and go to:
+http://localhost:8000/
+
+
+STEP 2 (OPTIONAL): Re-compile the Frontend UI
+---------------------------------------------
+You ONLY need to do this step if you make code changes to the React components (.jsx) or styles (.css) inside the 'gg/MediRAG-main' frontend folder. 
+Because the backend serves the "built" production version of the frontend, you must rebuild it to see new UI changes.
+
+To apply frontend code edits, open a terminal and run:
+
+cd d:\Desktop\bharat\gg\MediRAG-main
+npm run build
+
+After the build finishes successfully, just refresh your browser tab at http://localhost:8000/ to see your new edits!

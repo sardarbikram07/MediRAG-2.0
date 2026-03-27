@@ -1,0 +1,140 @@
+/* LLMSettings.css */
+.llm-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 0 8px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.llm-settings-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.llm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.llm-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-gray);
+    text-transform: uppercase;
+}
+
+.llm-input,
+.llm-select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 12px;
+    padding: 8px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.llm-input:focus,
+.llm-select:focus {
+    border-color: var(--green-accent);
+}
+.llm-select option { background: #111; }
+
+.llm-radio-row {
+    display: flex;
+    gap: 6px;
+}
+.llm-radio-btn {
+    flex: 1;
+    padding: 7px 0;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    color: var(--text-gray);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.llm-radio-btn.active {
+    background: rgba(0,200,150,0.12);
+    border-color: var(--green-accent);
+    color: var(--green-accent);
+}
+
+.llm-range {
+    width: 100%;
+    accent-color: var(--green-accent);
+    cursor: pointer;
+}
+
+.llm-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-gray-light);
+    cursor: pointer;
+}
+.llm-toggle-row input[type="checkbox"] {
+    accent-color: var(--green-accent);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.llm-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 4px 0;
+}
+
+.llm-health-btn {
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    color: var(--text-gray-light);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+.llm-health-btn:hover:not(:disabled) {
+    border-color: var(--green-accent);
+    color: var(--green-accent);
+}
+.llm-health-btn:disabled { opacity: 0.5; cursor: default; }
+
+.llm-health-badge {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+.llm-health-badge.ok {
+    background: rgba(0,200,150,0.1);
+    color: var(--green-accent);
+    border: 1px solid rgba(0,200,150,0.2);
+}
+.llm-health-badge.err {
+    background: rgba(255,107,107,0.1);
+    color: #FF6B6B;
+    border: 1px solid rgba(255,107,107,0.2);
+}

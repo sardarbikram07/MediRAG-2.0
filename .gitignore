@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+__pycache__/
+
+# Build / Output
+dist/
+build/
+*.pyc
+
+# Data & Models (too large for standard git)
+*.index
+*.pkl
+*.faiss
+data/index/
+data/models/
+models/
+
+# Logs & Temp
+logs/
+*.log
+*.tmp
+*.bak
+
+# Environment
+.env
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
